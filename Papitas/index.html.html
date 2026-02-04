@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Dicarly ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at bottom, #0d1b2a 0%, #000814 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  position: relative;
+}
+
+/* NUBES */
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50px;
+  filter: blur(8px);
+  animation: moverNube linear infinite;
+  z-index: 1;
+}
+
+@keyframes moverNube {
+  from { transform: translateX(-200px); }
+  to { transform: translateX(120vw); }
+}
+
+/* ESTRELLAS */
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s infinite ease-in-out;
+  z-index: 0;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* LUNA */
+.moon {
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  width: 90px;
+  height: 90px;
+  background: #f5e9b8;
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(255,255,200,0.6);
+  z-index: 2;
+}
+
+/* CARTA */
+.card {
+  position: relative;
+  z-index: 10;
+  background: #ffd6e0;
+  padding: 40px;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+  width: 90%;
+  max-width: 600px;
+  max-height: 75vh;
+  overflow-y: auto;
+  animation: aparecer 1.4s ease;
+}
+
+/* Scroll */
+.card::-webkit-scrollbar {
+  width: 6px;
+}
+.card::-webkit-scrollbar-thumb {
+  background: #ff8fa3;
+  border-radius: 10px;
+}
+
+h1 {
+  font-size: 1.35em;
+  color: #333;
+  line-height: 1.5;
+}
+
+p {
+  font-size: 1.05em;
+  color: #444;
+  line-height: 1.6;
+}
+
+.buttons {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+button {
+  border: none;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-size: 1.05em;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.yes {
+  background: #ff4b6e;
+  color: white;
+}
+
+.no {
+  background: white;
+  color: #444;
+}
+
+/* CORAZONES */
+.heart {
+  position: absolute;
+  color: #ff4b6e;
+  font-size: 18px;
+  animation: float 5s linear infinite;
+  z-index: 5;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+@keyframes aparecer {
+  from { opacity:0; transform: scale(0.7); }
+  to { opacity:1; transform: scale(1); }
+}
+
+@media (max-width: 768px) {
+  .card {
+    animation: aparecer 1.2s ease, reboteMovil 2s infinite;
+  }
+}
+
+@keyframes reboteMovil {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="moon"></div>
+
+<div class="card">
+  <h1 id="mensaje">
+    Para mi Dicarly hermosa &lt;3<br><br>
+    Cada día es lindo, pero más cuando tú sonríes
+    y me dices “t amo”.<br><br>
+    Tengo algo que decirte…<br>
+    pero quiero saber antes si quieres saberlo uwu 💖
+  </h1>
+
+  <div class="buttons" id="botones">
+    <button id="btnSi" onclick="si()">Sí quiero 💕</button>
+    <button id="btnNo" onclick="no()" onmouseover="huir()">No 😢</button>
+  </div>
+
+  <div id="btnAcepto" style="display:none; margin-top:20px;">
+    <button class="yes" onclick="acepto()">Acepto 💍</button>
+  </div>
+</div>
+
+<script>
+function huir() {
+  const btn = document.getElementById("btnNo");
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function si() {
+  document.getElementById("botones").style.display = "none";
+  document.getElementById("León Larregui - Locos").play();
+
+  document.getElementById("mensaje").innerHTML =
+  "Waos, ves cómo eres sapita jsjsjs 💗<br><br>" +
+  "Mentira miamor.<br><br>" +
+  "No me cansaré nunca de decirte lo preciosa que estás " +
+  "y lo totalmente enamorado que estoy de ti.<br><br>" +
+  "Es extraordinario encontrar a alguien con quien poder compartir " +
+  "todo lo bueno que llevas y darte cuenta de que el amor está en " +
+  "los más mínimos detalles como un sticker, una risa sin razón, " +
+  "bromas random y hasta una sola mirada que dice más de lo que " +
+  "las palabras pueden expresar.<br><br>" +
+  "De verdad soy muy afortunado de haberte encontrado nena, " +
+  "y qué hermoso que aunque siempre estuvimos cerca, nunca nos topamos " +
+  "hasta que fue el momento indicado para enamorarnos el uno del otro.<br><br>" +
+  "Me siento muy feliz y agradecido por la mujer que tengo a mi lado " +
+  "y espero ser el hombre indicado para ti.<br><br>" +
+  "Te adoro con más fuerza de la que tiene el alma para dar vida a una persona…<br><br>" +
+  "<strong>y en pocas palabras, eres el amor de toda mi vida &lt;3</strong><br><br>" +
+  "<em>Te gustaria seguir siendo mi compañera de vida 🫶?</em>";
+
+  document.getElementById("btnAcepto").style.display = "block";
+}
+
+function acepto() {
+  document.getElementById("mensaje").innerHTML =
+  "💖💍 Hecho.<br><br>igual no podias darle al no jajaskjks Tamo hermosa <3.";
+}
+
+function no() {
+  document.getElementById("botones").style.display = "none";
+  document.getElementById("mensaje").innerHTML =
+  "K gei como vas a poner no jajaskjks <br><br>-100000000 de aura";
+}
+
+/* corazones */
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}, 400);
+
+/* estrellas */
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  star.style.top = Math.random() * 100 + "vh";
+  star.style.left = Math.random() * 100 + "vw";
+  star.style.animationDelay = Math.random() * 3 + "s";
+  document.body.appendChild(star);
+}
+
+/* nubes */
+for (let i = 0; i < 6; i++) {
+  const nube = document.createElement("div");
+  nube.className = "cloud";
+  const size = Math.random() * 120 + 100;
+  nube.style.width = size + "px";
+  nube.style.height = size / 2 + "px";
+  nube.style.top = Math.random() * 60 + "vh";
+  nube.style.left = Math.random() * -200 + "px";
+  nube.style.animationDuration = Math.random() * 30 + 40 + "s";
+  document.body.appendChild(nube);
+}
+
+function explosionCorazones() {
+  for (let i = 0; i < 35; i++) {
+    const heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.style.position = "absolute";
+    heart.style.left = "50%";
+    heart.style.top = "50%";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.transform = `translate(-50%, -50%)`;
+    heart.style.transition = "1.8s ease-out";
+    heart.style.zIndex = "20";
+
+    document.body.appendChild(heart);
+
+    const x = (Math.random() - 0.5) * 400;
+    const y = (Math.random() - 0.5) * 400;
+
+    setTimeout(() => {
+      heart.style.transform =
+        `translate(${x}px, ${y}px) scale(0)`;
+      heart.style.opacity = "0";
+    }, 50);
+
+    setTimeout(() => heart.remove(), 2000);
+  }
+}
+</script>
+
+<audio id="León Larregui - Locos" autoplay loop>
+  <source src="León Larregui - Locos.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
